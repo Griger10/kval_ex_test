@@ -2,28 +2,34 @@
 
 using app;
 using System.Net.Http.Headers;
+using System.Reflection.Metadata.Ecma335;
+
+
+static int ReadInt(int min = 0, int max = 10000)
+{
+    while (true)
+    {
+        if (int.TryParse(Console.ReadLine(), out int parsed)
+            && parsed >= min && parsed <= max)
+        {
+            return parsed;
+        }
+
+        Console.Write($"Ошибка! Введите число от {min} до {max}: ");
+    }
+}
 
 while (true)
 {
     Console.Write("Введите количество поставщиков S: ");
 
-    string readS = Console.ReadLine()!;
-    if (!int.TryParse(readS, out int S))
-    {
-        Console.WriteLine("Ошибка! Пожалуйста, введите число поставщиков S!");
-        continue;
-    }
+    var S = ReadInt(1, 10);
 
     Console.Write("Введите количество потребителей D: ");
 
-    string? readD = Console.ReadLine();
-    if (readS == null || !int.TryParse(readD, out int D))
-    {
-        Console.WriteLine("Ошибка! Пожалуйста, введите число потребителей D!");
-        continue;
-    }
+    var D = ReadInt(1, 10);
 
-    Console.WriteLine("Ввод матрицы тарифов перевозок");
+    Console.WriteLine ("Ввод матрицы тарифов перевозок");
 
     int[,] tariffs = new int[S, D];
 
@@ -32,7 +38,7 @@ while (true)
         for (int j = 0; j < D; j++)
         {
             Console.Write($"Тариф S{i + 1} -> D{j + 1}: ");
-            tariffs[i, j] = int.Parse(Console.ReadLine()!);
+            tariffs[i, j] = ReadInt();
         }
     }
 
@@ -42,13 +48,13 @@ while (true)
     for (int i = 0; i < S; i++)
     {
         Console.Write($"Запасы поставщика {i + 1}: ");
-        suppliers.Add(int.Parse(Console.ReadLine()!));
+        suppliers.Add(ReadInt());
     }
 
     for (int j = 0; j < D; j++)
     {
         Console.Write($"Потребность потребителя {j + 1}: ");
-        consumers.Add(int.Parse(Console.ReadLine()!));
+        consumers.Add(ReadInt());
     }
 
     Console.WriteLine("\n===== Расчеты =====\n");
