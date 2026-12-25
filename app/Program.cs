@@ -1,1 +1,2 @@
-﻿Console.WriteLine("Hello, World!");
+﻿// Точка входа в приложения
+Console.WriteLine("Hello, World!");
