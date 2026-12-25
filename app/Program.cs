@@ -19,6 +19,8 @@ static int ReadInt(int min = 0, int max = 10000)
     }
 }
 
+// Бесконечный цикл работы
+
 while (true)
 {
     Console.Write("Введите количество поставщиков S: ");
