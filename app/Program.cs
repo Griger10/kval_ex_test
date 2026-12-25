@@ -62,6 +62,12 @@ while (true)
     var suppliersSum = suppliers.Sum();
     var consumersSum = consumers.Sum();
 
+    if (suppliersSum == 0 || consumersSum == 0)
+    {
+        Console.WriteLine("Суммарные запасы и потребности должны быть положительными!");
+        continue;
+    }
+
     if (suppliersSum != consumersSum)
     {
         Console.WriteLine("\nЗадача открытого типа");
@@ -113,6 +119,18 @@ while (true)
     { 
         Console.WriteLine($"{e.Message}");
         continue;
+    }
+
+    Console.WriteLine("Начальный опорный план:");
+
+    for (int i = 0; i < S; i++)
+    {
+        for (int j = 0; j < D; j++)
+        {
+            Console.Write($"{plans[i, j],6}");
+        }
+
+        Console.WriteLine();
     }
 
 
